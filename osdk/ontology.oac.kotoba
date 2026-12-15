@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-talent
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.talentcohortregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-talent")
+  (:iri-base "https://itonami.cloud/ns/talent-cohort-registry#")
+
+  (class :talent-cohort-registry/TalentProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:talent-cohort-registry/DomainGovernedArtifact])
+    (:primary-key :talent-cohort-registry/entityId)
+    (:required [:talent-cohort-registry/entityId :talent-cohort-registry/iscoCode :talent-cohort-registry/iscoTitle :talent-cohort-registry/encryptedIdentifyingFields :talent-cohort-registry/registrationTimestamp :talent-cohort-registry/profileActive])
+    (:invariant "Identifying fields must remain Signal-E2E ciphertext; plaintext identifying data must never be persisted in profile Datoms.")
+    (:meaning "Core Datom schema for individual talent registration records"))
+
+  (class :talent-cohort-registry/TalentCohort
+    (:extends [:kotoba/Resource])
+    (:implements [:talent-cohort-registry/DomainGovernedArtifact])
+    (:primary-key :talent-cohort-registry/entityId)
+    (:required [:talent-cohort-registry/entityId :talent-cohort-registry/cohortLabel :talent-cohort-registry/aggregateCount :talent-cohort-registry/iscoGroupCode :talent-cohort-registry/lastAggregationTimestamp :talent-cohort-registry/publiclyReadable])
+    (:invariant "Aggregate counts must meet the k-anonymity threshold (k >= 5) before any public read is permitted.")
+    (:meaning "Datom schema for k-anonymous cohort aggregation records"))
+
+  (class :talent-cohort-registry/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:talent-cohort-registry/DomainGovernedArtifact])
+    (:primary-key :talent-cohort-registry/entityId)
+    (:required [:talent-cohort-registry/entityId :talent-cohort-registry/postContent :talent-cohort-registry/stateMachineState :talent-cohort-registry/dryRun])
+    (:invariant "Posts in dry-run mode must never be dispatched to external networks; state transitions must follow the defined DAG.")
+    (:meaning "State machine governing dry-run social behavior lifecycle"))
+
+  (class :talent-cohort-registry/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:talent-cohort-registry/DomainGovernedArtifact])
+    (:primary-key :talent-cohort-registry/entityId)
+    (:required [:talent-cohort-registry/entityId :talent-cohort-registry/actorDid :talent-cohort-registry/repositorySlug :talent-cohort-registry/manifestVersion :talent-cohort-registry/dependenciesHash])
+    (:invariant "Contract versions must be monotonically increasing; backward-incompatible changes require a new namespace.")
+    (:meaning "Datom schema for canonical lexicon contract definitions"))
+
+  (class :talent-cohort-registry/LexiconContract
+    (:extends [:kotoba/Resource])
+    (:implements [:talent-cohort-registry/DomainGovernedArtifact])
+    (:primary-key :talent-cohort-registry/entityId)
+    (:required [:talent-cohort-registry/entityId :talent-cohort-registry/lexiconNamespace :talent-cohort-registry/lexiconName :talent-cohort-registry/contractVersion :talent-cohort-registry/schemaValidated])
+    (:invariant "The actor DID must match the did:web identity declared in identity.edn; dependency hashes must be exact-SHA pinned.")
+    (:meaning "Datom schema for actor boundary and identity declarations"))
+
+  (relation :talent-cohort-registry/profileBelongsToCohort
+    (:from :talent-cohort-registry/TalentProfile)
+    (:to :talent-cohort-registry/TalentCohort)
+    (:foreign-key :talent-cohort-registry/entityId))
+
+  (relation :talent-cohort-registry/socialPostAuthoredByProfile
+    (:from :talent-cohort-registry/SocialPost)
+    (:to :talent-cohort-registry/TalentProfile)
+    (:foreign-key :talent-cohort-registry/entityId))
+
+  (relation :talent-cohort-registry/lexiconContractGovernsCohort
+    (:from :talent-cohort-registry/LexiconContract)
+    (:to :talent-cohort-registry/TalentCohort)
+    (:foreign-key :talent-cohort-registry/entityId))
+
+  (relation :talent-cohort-registry/actorManifestDeclaresLexicon
+    (:from :talent-cohort-registry/ActorManifest)
+    (:to :talent-cohort-registry/LexiconContract)
+    (:foreign-key :talent-cohort-registry/entityId))
+
+  (relation :talent-cohort-registry/lexiconContractGovernsProfile
+    (:from :talent-cohort-registry/LexiconContract)
+    (:to :talent-cohort-registry/TalentProfile)
+    (:foreign-key :talent-cohort-registry/entityId))
+
+  (action :talent-cohort-registry/register-talent-profile
+    (:target :talent-cohort-registry/TalentProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new self-sovereign ISCO-08 profile record with identifying fields encrypted via Signal-E2E."))
+
+  (action :talent-cohort-registry/forget-self
+    (:target :talent-cohort-registry/TalentProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext."))
+
+  (action :talent-cohort-registry/recompute-cohort-aggregate
+    (:target :talent-cohort-registry/TalentCohort)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort."))
+
+  (action :talent-cohort-registry/transition-social-post-state
+    (:target :talent-cohort-registry/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a social post through its state machine (e.g., from draft to dry-run-dispatched)."))
+
+  (action :talent-cohort-registry/validate-lexicon-contract
+    (:target :talent-cohort-registry/LexiconContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs schema validation against the canonical Datom schema and marks the contract as validated."))
+
+)

@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-talent-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTalent",
+  "ontologySha256": "a85b419fff4771363373554aa35f2df58bf292bd58b4a0ee205e645f84e523bc",
+  "ontologyMetadataSha256": "88088117caf17051be645844d82f56fe36f161d1a6f7b6e3319ca8f1a9e07d44",
+  "sdkTreeSha256": "c188fe852a6bfb11342cb0da4d11bd12e15b0553a84a2f8d704c3dda7b98baf6",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "733c2b6bffa5fab395fa65d60a3d15e06a53a0fa64294ddfc9370a460cec3b94"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f5fa428497ec4d188db8a47a0e899535f0474269e0761dfba9b5b048bc88df00"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5e2214e6be7634bd13a6ffbd56a2c0e9c76863707882a3bd6f3bdce5900438e1"
+    },
+    {
+      "path": "sdk/ontology/actions/forgetSelf.ts",
+      "sha256": "7b7c79db78a5fc6364f6a0cebe4c43d07d37e600ef6a5e3dd19e40ebe6de3a06"
+    },
+    {
+      "path": "sdk/ontology/actions/recomputeCohortAggregate.ts",
+      "sha256": "4edf54c1c60e6885cc4a287708998d5735ece89ef8b7aab99d6f9df609f5886b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTalentProfile.ts",
+      "sha256": "5aef582692ef1c552d450c83e25510f3a272721fc4a62afcd2430f0cfd99125b"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionSocialPostState.ts",
+      "sha256": "2720b5307bfcf818a8601c13fae0e129fa86676fbb4fee90787b877c3f056e8e"
+    },
+    {
+      "path": "sdk/ontology/actions/validateLexiconContract.ts",
+      "sha256": "20f3aeaa5c9f4fc201a2e1d86fdc1e8333aa43c18e056f500fbc5071f8e34858"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "389ee7ebed50ec04a0b408236ccf6e5e55519de16f66813980c7498983e31f92"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2f7333c352d4c3a9e50619a3b9374b4366d1deb5a47daeb3c9c4f04a2ebf0a81"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorManifest.ts",
+      "sha256": "e9ebad20ad9052a79a234ce718108fa3b6944fed140d071e6fe11f312d4068d8"
+    },
+    {
+      "path": "sdk/ontology/objects/LexiconContract.ts",
+      "sha256": "37ff06e67ea2a6a6c0c07129d667e6fe25d15b5dfa03e5830868440ec67a887b"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "e396caa62ea9643f6f7bcad9e968326e5d5c46312d37f1dcfe200e2753c2c567"
+    },
+    {
+      "path": "sdk/ontology/objects/TalentCohort.ts",
+      "sha256": "60cbba4b14eb8b6fe326dbe55e100ffba5030b5b3bcdf99065f7312cc965fb73"
+    },
+    {
+      "path": "sdk/ontology/objects/TalentProfile.ts",
+      "sha256": "13b43609ed7432fa575c65b8f86c7ab91839086f2beecbaf38ed42fb04f39fde"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
