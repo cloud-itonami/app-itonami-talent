@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { TalentCohort } from './TalentCohort.js';
 import type { LexiconContract } from './LexiconContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,29 +18,34 @@ import type {
 
 export namespace ActorManifest {
   export type PropertyKeys =
-    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dependenciesHash'
+    | 'dependencyCount'
+    | 'didIdentifier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestVersion'
-    | 'repositorySlug'
+    | 'manifestActive'
+    | 'ontologyVerificationState'
+    | 'radicleNodeId'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredLexicons: LexiconContract.ObjectSet;
+    readonly governedLexicons: LexiconContract.ObjectSet;
+    readonly ownedCohorts: TalentCohort.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +55,15 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'DependenciesHash'
+     *   display name: 'DependencyCount'
      */
-    readonly dependenciesHash: $PropType['string'] | undefined;
+    readonly dependencyCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DidIdentifier'
+     */
+    readonly didIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +91,33 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestVersion'
+     *   display name: 'ManifestActive'
      */
-    readonly manifestVersion: $PropType['string'] | undefined;
+    readonly manifestActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepositorySlug'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly repositorySlug: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RadicleNodeId'
+     */
+    readonly radicleNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     strictProps: ActorManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorManifest';
-    description: 'Wire-format manifest defining the actor boundary, identity, and dependency contracts for the talent repository.';
+    description: 'Self-sovereign actor boundary definition derived from manifest.edn, identity.edn, and dependencies.edn; owns the DID and Radicle identity.';
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredLexicons: $ObjectMetadata.Link<LexiconContract, true>;
+      governedLexicons: $ObjectMetadata.Link<LexiconContract, true>;
+      ownedCohorts: $ObjectMetadata.Link<TalentCohort, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +185,9 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +197,15 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DependenciesHash'
+       *   display name: 'DependencyCount'
        */
-      dependenciesHash: $PropertyDef<'string', 'nullable', 'single'>;
+      dependencyCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DidIdentifier'
+       */
+      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +233,33 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestVersion'
+       *   display name: 'ManifestActive'
        */
-      manifestVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositorySlug'
+       *   display name: 'OntologyVerificationState'
        */
-      repositorySlug: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RadicleNodeId'
+       */
+      radicleNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

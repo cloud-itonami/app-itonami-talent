@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recomputeCohortAggregate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aggregateCount: {
-      displayName: 'AggregateCount';
+    aggregateScore: {
+      displayName: 'AggregateScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    cohortLabel: {
-      displayName: 'CohortLabel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    cohortActive: {
+      displayName: 'CohortActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +59,35 @@ export namespace recomputeCohortAggregate {
       nullable: false;
       type: 'string';
     };
-    iscoGroupCode: {
-      displayName: 'IscoGroupCode';
+    iscoCode: {
+      displayName: 'IscoCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastAggregationTimestamp: {
-      displayName: 'LastAggregationTimestamp';
+    lastRecomputed: {
+      displayName: 'LastRecomputed';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    publiclyReadable: {
-      displayName: 'PubliclyReadable';
+    memberCount: {
+      displayName: 'MemberCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace recomputeCohortAggregate {
   };
 
   /**
-   * Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort.
+   * Recalculates k-anonymous aggregate metrics for a cohort, enforcing minimum member count thresholds before exposure.
    */
   export interface Params {
-    readonly aggregateCount: ActionParam.PrimitiveType<'integer'>;
+    readonly aggregateScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly cohortLabel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cohortActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace recomputeCohortAggregate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly iscoGroupCode: ActionParam.PrimitiveType<'string'>;
+    readonly iscoCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastAggregationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastRecomputed?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly publiclyReadable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly memberCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recomputeCohortAggregate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort.
+     * Recalculates k-anonymous aggregate metrics for a cohort, enforcing minimum member count thresholds before exposure.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recomputeCohortAggregate.Params,
@@ -132,29 +156,32 @@ export namespace recomputeCohortAggregate {
 }
 
 /**
- * Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort.
+ * Recalculates k-anonymous aggregate metrics for a cohort, enforcing minimum member count thresholds before exposure.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} aggregateCount
- * @param {ActionParam.PrimitiveType<"string">} cohortLabel
+ * @param {ActionParam.PrimitiveType<"double">} aggregateScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [cohortActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} iscoGroupCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAggregationTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [publiclyReadable]
+ * @param {ActionParam.PrimitiveType<"string">} iscoCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRecomputed]
+ * @param {ActionParam.PrimitiveType<"integer">} memberCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recomputeCohortAggregate extends ActionDefinition<recomputeCohortAggregate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recomputeCohortAggregate';
-    description: 'Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort.';
+    description: 'Recalculates k-anonymous aggregate metrics for a cohort, enforcing minimum member count thresholds before exposure.';
     displayName: 'Recompute Cohort Aggregate';
     modifiedEntities: {
       TalentCohort: {

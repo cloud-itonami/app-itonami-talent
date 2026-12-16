@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TalentCohort } from './TalentCohort.js';
-import type { ActorManifest } from './ActorManifest.js';
 import type { TalentProfile } from './TalentProfile.js';
+import type { ActorManifest } from './ActorManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +18,38 @@ import type {
 
 export namespace LexiconContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contractNamespace'
     | 'contractVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lexiconName'
-    | 'lexiconNamespace'
-    | 'schemaValidated'
+    | 'lastValidated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringManifest: $SingleLinkAccessor<ActorManifest>;
-    readonly governedCohorts: TalentCohort.ObjectSet;
-    readonly governedProfiles: TalentProfile.ObjectSet;
+    readonly governingManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly validatedProfiles: TalentProfile.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractNamespace'
+     */
+    readonly contractNamespace: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +89,21 @@ export namespace LexiconContract {
     /**
      *   property status: active
      *
-     *   display name: 'LexiconName'
+     *   display name: 'LastValidated'
      */
-    readonly lexiconName: $PropType['string'] | undefined;
+    readonly lastValidated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LexiconNamespace'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lexiconNamespace: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaValidated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly schemaValidated: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +146,7 @@ export interface LexiconContract extends $ObjectTypeDefinition {
     strictProps: LexiconContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LexiconContract';
-    description: 'Canonical lexicon contract definition governing profile and cohort Datom schemas.';
+    description: 'Canonical lexicon contract binding schema.edn and kotoba/schema.edn to the OSDK ontology; validates structural conformance.';
     displayName: 'Lexicon Contract';
     icon: {
       type: 'blueprint';
@@ -143,20 +155,31 @@ export interface LexiconContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringManifest: $ObjectMetadata.Link<ActorManifest, false>;
-      governedCohorts: $ObjectMetadata.Link<TalentCohort, true>;
-      governedProfiles: $ObjectMetadata.Link<TalentProfile, true>;
+      governingManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      validatedProfiles: $ObjectMetadata.Link<TalentProfile, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractNamespace'
+       */
+      contractNamespace: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +219,21 @@ export interface LexiconContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LexiconName'
+       *   display name: 'LastValidated'
        */
-      lexiconName: $PropertyDef<'string', 'nullable', 'single'>;
+      lastValidated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LexiconNamespace'
+       *   display name: 'OntologyVerificationState'
        */
-      lexiconNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaValidated'
+       *   display name: 'RepositoryAnchorId'
        */
-      schemaValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "forget-self": {
       "apiName": "forget-self",
-      "description": "Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext.",
+      "description": "Performs a hard GDPR Article 17 deletion of the profile owner's record, removing all identifying data and ciphertext digests.",
       "displayName": "Forget Self",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ciphertextDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CiphertextDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,15 +44,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "encryptedIdentifyingFields": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EncryptedIdentifyingFields",
           "required": true,
           "typeClasses": []
         },
@@ -127,6 +136,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "profileActive": {
           "dataType": {
             "type": "boolean"
@@ -142,6 +160,15 @@
           },
           "description": "",
           "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "recompute-cohort-aggregate": {
       "apiName": "recompute-cohort-aggregate",
-      "description": "Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort.",
+      "description": "Recalculates k-anonymous aggregate metrics for a cohort, enforcing minimum member count thresholds before exposure.",
       "displayName": "Recompute Cohort Aggregate",
       "operations": [
         {
@@ -178,22 +205,31 @@
         }
       ],
       "parameters": {
-        "aggregateCount": {
+        "aggregateScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AggregateCount",
+          "displayName": "AggregateScore",
           "required": true,
           "typeClasses": []
         },
-        "cohortLabel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CohortLabel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cohortActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CohortActive",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,30 +321,48 @@
             }
           }
         },
-        "iscoGroupCode": {
+        "iscoCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IscoGroupCode",
+          "displayName": "IscoCode",
           "required": true,
           "typeClasses": []
         },
-        "lastAggregationTimestamp": {
+        "lastRecomputed": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAggregationTimestamp",
+          "displayName": "LastRecomputed",
           "required": false,
           "typeClasses": []
         },
-        "publiclyReadable": {
+        "memberCount": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "PubliclyReadable",
+          "displayName": "MemberCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "register-talent-profile": {
       "apiName": "register-talent-profile",
-      "description": "Creates a new self-sovereign ISCO-08 profile record with identifying fields encrypted via Signal-E2E.",
+      "description": "Registers a new self-sovereign ISCO-08 workforce profile; identifying fields are encrypted via Signal-E2E before persistence.",
       "displayName": "Register Talent Profile",
       "operations": [
         {
@@ -345,6 +399,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ciphertextDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CiphertextDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,15 +432,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "encryptedIdentifyingFields": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EncryptedIdentifyingFields",
           "required": true,
           "typeClasses": []
         },
@@ -461,6 +524,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "profileActive": {
           "dataType": {
             "type": "boolean"
@@ -476,6 +548,15 @@
           },
           "description": "",
           "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "transition-social-post-state": {
       "apiName": "transition-social-post-state",
-      "description": "Advances a social post through its state machine (e.g., from draft to dry-run-dispatched).",
+      "description": "Advances a social post through its state machine (draft → published → archived) with egress posture validation.",
       "displayName": "Transition Social Post State",
       "operations": [
         {
@@ -512,21 +593,39 @@
         }
       ],
       "parameters": {
+        "atProtocolUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AtProtocolUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dryRun": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRun",
           "required": true,
           "typeClasses": []
         },
@@ -610,22 +709,31 @@
             }
           }
         },
-        "postContent": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostContent",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostState",
           "required": true,
           "typeClasses": []
         },
-        "stateMachineState": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateMachineState",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +760,7 @@
     },
     "validate-lexicon-contract": {
       "apiName": "validate-lexicon-contract",
-      "description": "Runs schema validation against the canonical Datom schema and marks the contract as validated.",
+      "description": "Runs structural validation of the lexicon contract against schema.edn and kotoba/schema.edn, producing a validation digest.",
       "displayName": "Validate Lexicon Contract",
       "operations": [
         {
@@ -661,6 +769,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractNamespace": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractNamespace",
+          "required": true,
+          "typeClasses": []
+        },
         "contractVersion": {
           "dataType": {
             "type": "string"
@@ -759,30 +885,30 @@
             }
           }
         },
-        "lexiconName": {
+        "lastValidated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastValidated",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LexiconName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lexiconNamespace": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LexiconNamespace",
-          "required": true,
-          "typeClasses": []
-        },
-        "schemaValidated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SchemaValidated",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -811,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-talent under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,10 +1048,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "declaredLexicons",
+          "apiName": "ownedCohorts",
           "cardinality": "MANY",
-          "displayName": "declaredLexicons",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-declares-lexicon.LexiconContract",
+          "displayName": "ownedCohorts",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-owns-cohort.TalentCohort",
+          "objectTypeApiName": "TalentCohort",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governedLexicons",
+          "cardinality": "MANY",
+          "displayName": "governedLexicons",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-governs-lexicon.LexiconContract",
           "objectTypeApiName": "LexiconContract",
           "status": "ACTIVE"
         }
@@ -942,7 +1068,7 @@
         "aliases": [],
         "apiName": "ActorManifest",
         "datasources": [],
-        "description": "Wire-format manifest defining the actor boundary, identity, and dependency contracts for the talent repository.",
+        "description": "Self-sovereign actor boundary definition derived from manifest.edn, identity.edn, and dependencies.edn; owns the DID and Radicle identity.",
         "displayName": "Actor Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -952,12 +1078,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.ActorManifest.actorDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -976,12 +1102,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dependenciesHash": {
+          "dependencyCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DependencyCount",
+            "rid": "ri.ActorManifest.dependencyCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didIdentifier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DependenciesHash",
-            "rid": "ri.ActorManifest.dependenciesHash",
+            "displayName": "DidIdentifier",
+            "rid": "ri.ActorManifest.didIdentifier",
             "status": {
               "type": "active"
             },
@@ -1036,24 +1174,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestVersion": {
+          "manifestActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ManifestVersion",
-            "rid": "ri.ActorManifest.manifestVersion",
+            "displayName": "ManifestActive",
+            "rid": "ri.ActorManifest.manifestActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repositorySlug": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RepositorySlug",
-            "rid": "ri.ActorManifest.repositorySlug",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "radicleNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RadicleNodeId",
+            "rid": "ri.ActorManifest.radicleNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.ActorManifest.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1094,7 +1268,7 @@
     "LexiconContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1103,28 +1277,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedCohorts",
+          "apiName": "validatedProfiles",
           "cardinality": "MANY",
-          "displayName": "governedCohorts",
-          "linkTypeRid": "ri.LexiconContract.lexicon-contract-governs-cohort.TalentCohort",
-          "objectTypeApiName": "TalentCohort",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "declaringManifest",
-          "cardinality": "ONE",
-          "displayName": "declaringManifest",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.actor-manifest-declares-lexicon.LexiconContract",
-          "objectTypeApiName": "ActorManifest",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governedProfiles",
-          "cardinality": "MANY",
-          "displayName": "governedProfiles",
-          "linkTypeRid": "ri.LexiconContract.lexicon-contract-governs-profile.TalentProfile",
+          "displayName": "validatedProfiles",
+          "linkTypeRid": "ri.LexiconContract.lexicon-contract-validates-profile.TalentProfile",
           "objectTypeApiName": "TalentProfile",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingManifest",
+          "cardinality": "ONE",
+          "displayName": "governingManifest",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-governs-lexicon.LexiconContract",
+          "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
       ],
@@ -1132,7 +1298,7 @@
         "aliases": [],
         "apiName": "LexiconContract",
         "datasources": [],
-        "description": "Canonical lexicon contract definition governing profile and cohort Datom schemas.",
+        "description": "Canonical lexicon contract binding schema.edn and kotoba/schema.edn to the OSDK ontology; validates structural conformance.",
         "displayName": "Lexicon Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1142,6 +1308,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LexiconContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractNamespace": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractNamespace",
+            "rid": "ri.LexiconContract.contractNamespace",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractVersion": {
             "dataType": {
               "type": "string"
@@ -1214,36 +1404,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lexiconName": {
+          "lastValidated": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "LexiconName",
-            "rid": "ri.LexiconContract.lexiconName",
+            "displayName": "LastValidated",
+            "rid": "ri.LexiconContract.lastValidated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lexiconNamespace": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LexiconNamespace",
-            "rid": "ri.LexiconContract.lexiconNamespace",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LexiconContract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaValidated": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SchemaValidated",
-            "rid": "ri.LexiconContract.schemaValidated",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LexiconContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1284,7 +1474,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1293,11 +1483,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "authoredPosts",
-          "cardinality": "MANY",
-          "displayName": "authoredPosts",
-          "linkTypeRid": "ri.SocialPost.social-post-authored-by-profile.TalentProfile",
-          "objectTypeApiName": "TalentProfile",
+          "apiName": "governingCohort",
+          "cardinality": "ONE",
+          "displayName": "governingCohort",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TalentCohort.cohort-governs-social-post.SocialPost",
+          "objectTypeApiName": "TalentCohort",
           "status": "ACTIVE"
         }
       ],
@@ -1305,7 +1496,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "Dry-run social behavior artifact managed via a state machine for registry-adjacent communication.",
+        "description": "Dry-run social behavior artifact governed by a state machine; supports AT Protocol compatibility identifiers.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1315,24 +1506,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "atProtocolUri": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SocialPost.createdAt",
+            "displayName": "AtProtocolUri",
+            "rid": "ri.SocialPost.atProtocolUri",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRun": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "DryRun",
-            "rid": "ri.SocialPost.dryRun",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.SocialPost.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SocialPost.createdAt",
             "status": {
               "type": "active"
             },
@@ -1387,24 +1602,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postContent": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostContent",
-            "rid": "ri.SocialPost.postContent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateMachineState": {
+          "postState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateMachineState",
-            "rid": "ri.SocialPost.stateMachineState",
+            "displayName": "PostState",
+            "rid": "ri.SocialPost.postState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1445,7 +1672,7 @@
     "TalentCohort": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1454,21 +1681,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "cohort",
+          "apiName": "cohortMembers",
           "cardinality": "ONE",
-          "displayName": "cohort",
+          "displayName": "cohortMembers",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TalentProfile.profile-belongs-to-cohort.TalentCohort",
           "objectTypeApiName": "TalentProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingContract",
+          "apiName": "governedPosts",
+          "cardinality": "MANY",
+          "displayName": "governedPosts",
+          "linkTypeRid": "ri.TalentCohort.cohort-governs-social-post.SocialPost",
+          "objectTypeApiName": "SocialPost",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "owningManifest",
           "cardinality": "ONE",
-          "displayName": "governingContract",
+          "displayName": "owningManifest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LexiconContract.lexicon-contract-governs-cohort.TalentCohort",
-          "objectTypeApiName": "LexiconContract",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-owns-cohort.TalentCohort",
+          "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
       ],
@@ -1476,7 +1711,7 @@
         "aliases": [],
         "apiName": "TalentCohort",
         "datasources": [],
-        "description": "K-anonymous aggregate grouping of talent profiles sharing a common ISCO classification or demographic attribute.",
+        "description": "K-anonymous aggregate grouping of TalentProfiles by ISCO code; public reads expose only aggregate counts and no individual records.",
         "displayName": "Talent Cohort",
         "icon": {
           "color": "#2D72D2",
@@ -1486,24 +1721,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aggregateCount": {
+          "aggregateScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "AggregateCount",
-            "rid": "ri.TalentCohort.aggregateCount",
+            "displayName": "AggregateScore",
+            "rid": "ri.TalentCohort.aggregateScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cohortLabel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CohortLabel",
-            "rid": "ri.TalentCohort.cohortLabel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TalentCohort.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cohortActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CohortActive",
+            "rid": "ri.TalentCohort.cohortActive",
             "status": {
               "type": "active"
             },
@@ -1570,36 +1817,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "iscoGroupCode": {
+          "iscoCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IscoGroupCode",
-            "rid": "ri.TalentCohort.iscoGroupCode",
+            "displayName": "IscoCode",
+            "rid": "ri.TalentCohort.iscoCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAggregationTimestamp": {
+          "lastRecomputed": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAggregationTimestamp",
-            "rid": "ri.TalentCohort.lastAggregationTimestamp",
+            "displayName": "LastRecomputed",
+            "rid": "ri.TalentCohort.lastRecomputed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publiclyReadable": {
+          "memberCount": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "PubliclyReadable",
-            "rid": "ri.TalentCohort.publiclyReadable",
+            "displayName": "MemberCount",
+            "rid": "ri.TalentCohort.memberCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TalentCohort.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TalentCohort.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1640,7 +1911,7 @@
     "TalentProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1649,29 +1920,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "cohortMembers",
+          "apiName": "cohortMembership",
           "cardinality": "MANY",
-          "displayName": "cohortMembers",
+          "displayName": "cohortMembership",
           "linkTypeRid": "ri.TalentProfile.profile-belongs-to-cohort.TalentCohort",
           "objectTypeApiName": "TalentCohort",
           "status": "ACTIVE"
         },
         {
-          "apiName": "authorProfile",
+          "apiName": "validatingContract",
           "cardinality": "ONE",
-          "displayName": "authorProfile",
+          "displayName": "validatingContract",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.social-post-authored-by-profile.TalentProfile",
-          "objectTypeApiName": "SocialPost",
+          "linkTypeRid": "ri.LexiconContract.lexicon-contract-validates-profile.TalentProfile",
+          "objectTypeApiName": "LexiconContract",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingContract",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "governingContract",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LexiconContract.lexicon-contract-governs-profile.TalentProfile",
-          "objectTypeApiName": "LexiconContract",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.talent-cohort-registry-to-repository-anchor.TalentProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.talent-cohort-registry-to-canonical-parent.TalentProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1679,7 +1959,7 @@
         "aliases": [],
         "apiName": "TalentProfile",
         "datasources": [],
-        "description": "Self-sovereign ISCO-08 workforce classification record owned by the individual registrant.",
+        "description": "Self-sovereign ISCO-08 workforce classification record owned by the registering individual; identifying fields remain Signal-E2E ciphertext.",
         "displayName": "Talent Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1689,6 +1969,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TalentProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ciphertextDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CiphertextDigest",
+            "rid": "ri.TalentProfile.ciphertextDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1707,18 +2011,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TalentProfile.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "encryptedIdentifyingFields": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EncryptedIdentifyingFields",
-            "rid": "ri.TalentProfile.encryptedIdentifyingFields",
             "status": {
               "type": "active"
             },
@@ -1785,6 +2077,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TalentProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "profileActive": {
             "dataType": {
               "type": "boolean"
@@ -1803,6 +2107,18 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.TalentProfile.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TalentProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1839,54 +2155,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "talentCohortRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "talentCohortRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.talent-cohort-registry-to-repository-anchor.TalentProfile",
+          "objectTypeApiName": "TalentProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "talentCohortRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "talentCohortRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.talent-cohort-registry-to-canonical-parent.TalentProfile",
+          "objectTypeApiName": "TalentProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTalent",
-    "description": "Self-sovereign inverse of a recruiter database where individuals register ISCO-08 profiles, identifying fields remain Signal-E2E ciphertext, public reads expose only k-anonymous cohort aggregates, and",
+    "description": "Self-sovereign inverse of a recruiter database where individuals register ISCO-08 workforce profiles, public reads expose only k-anonymous cohort aggregates, and GDPR Article 17 deletion is enforced v",
     "displayName": "Talent Cohort Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-talent-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

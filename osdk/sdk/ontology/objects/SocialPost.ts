@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TalentProfile } from './TalentProfile.js';
+import type { TalentCohort } from './TalentCohort.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +17,49 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
+    | 'atProtocolUri'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
-    | 'dryRun'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'postContent'
-    | 'stateMachineState'
+    | 'ontologyVerificationState'
+    | 'postState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authoredPosts: TalentProfile.ObjectSet;
+    readonly governingCohort: $SingleLinkAccessor<TalentCohort>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'AtProtocolUri'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly atProtocolUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRun'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly dryRun: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +87,21 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PostContent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly postContent: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateMachineState'
+     *   display name: 'PostState'
      */
-    readonly stateMachineState: $PropType['string'] | undefined;
+    readonly postState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     strictProps: SocialPost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'Dry-run social behavior artifact managed via a state machine for registry-adjacent communication.';
+    description: 'Dry-run social behavior artifact governed by a state machine; supports AT Protocol compatibility identifiers.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -132,13 +153,13 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authoredPosts: $ObjectMetadata.Link<TalentProfile, true>;
+      governingCohort: $ObjectMetadata.Link<TalentCohort, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +168,27 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'AtProtocolUri'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      atProtocolUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRun'
+       *   display name: 'CanonicalTargetId'
        */
-      dryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +216,21 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostContent'
+       *   display name: 'OntologyVerificationState'
        */
-      postContent: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateMachineState'
+       *   display name: 'PostState'
        */
-      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
+      postState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
