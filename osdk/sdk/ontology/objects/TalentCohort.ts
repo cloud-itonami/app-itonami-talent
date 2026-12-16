@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TalentProfile } from './TalentProfile.js';
-import type { LexiconContract } from './LexiconContract.js';
+import type { SocialPost } from './SocialPost.js';
+import type { ActorManifest } from './ActorManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +19,47 @@ import type {
 
 export namespace TalentCohort {
   export type PropertyKeys =
-    | 'aggregateCount'
-    | 'cohortLabel'
+    | 'aggregateScore'
+    | 'canonicalTargetId'
+    | 'cohortActive'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoGroupCode'
-    | 'lastAggregationTimestamp'
-    | 'publiclyReadable'
+    | 'iscoCode'
+    | 'lastRecomputed'
+    | 'memberCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cohort: $SingleLinkAccessor<TalentProfile>;
-    readonly governingContract: $SingleLinkAccessor<LexiconContract>;
+    readonly cohortMembers: $SingleLinkAccessor<TalentProfile>;
+    readonly governedPosts: SocialPost.ObjectSet;
+    readonly owningManifest: $SingleLinkAccessor<ActorManifest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregateCount'
+     *   display name: 'AggregateScore'
      */
-    readonly aggregateCount: $PropType['integer'] | undefined;
+    readonly aggregateScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CohortLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cohortLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CohortActive'
+     */
+    readonly cohortActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +93,33 @@ export namespace TalentCohort {
     /**
      *   property status: active
      *
-     *   display name: 'IscoGroupCode'
+     *   display name: 'IscoCode'
      */
-    readonly iscoGroupCode: $PropType['string'] | undefined;
+    readonly iscoCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAggregationTimestamp'
+     *   display name: 'LastRecomputed'
      */
-    readonly lastAggregationTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastRecomputed: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PubliclyReadable'
+     *   display name: 'MemberCount'
      */
-    readonly publiclyReadable: $PropType['boolean'] | undefined;
+    readonly memberCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface TalentCohort extends $ObjectTypeDefinition {
     strictProps: TalentCohort.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TalentCohort';
-    description: 'K-anonymous aggregate grouping of talent profiles sharing a common ISCO classification or demographic attribute.';
+    description: 'K-anonymous aggregate grouping of TalentProfiles by ISCO code; public reads expose only aggregate counts and no individual records.';
     displayName: 'Talent Cohort';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface TalentCohort extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cohort: $ObjectMetadata.Link<TalentProfile, false>;
-      governingContract: $ObjectMetadata.Link<LexiconContract, false>;
+      cohortMembers: $ObjectMetadata.Link<TalentProfile, false>;
+      governedPosts: $ObjectMetadata.Link<SocialPost, true>;
+      owningManifest: $ObjectMetadata.Link<ActorManifest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +188,21 @@ export interface TalentCohort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AggregateCount'
+       *   display name: 'AggregateScore'
        */
-      aggregateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      aggregateScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CohortLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      cohortLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CohortActive'
+       */
+      cohortActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +236,33 @@ export interface TalentCohort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoGroupCode'
+       *   display name: 'IscoCode'
        */
-      iscoGroupCode: $PropertyDef<'string', 'nullable', 'single'>;
+      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAggregationTimestamp'
+       *   display name: 'LastRecomputed'
        */
-      lastAggregationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRecomputed: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PubliclyReadable'
+       *   display name: 'MemberCount'
        */
-      publiclyReadable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

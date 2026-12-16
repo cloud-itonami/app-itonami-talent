@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateLexiconContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractNamespace: {
+      displayName: 'ContractNamespace';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     contractVersion: {
       displayName: 'ContractVersion';
       multiplicity: false;
@@ -47,23 +59,23 @@ export namespace validateLexiconContract {
       nullable: false;
       type: 'string';
     };
-    lexiconName: {
-      displayName: 'LexiconName';
+    lastValidated: {
+      displayName: 'LastValidated';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    lexiconNamespace: {
-      displayName: 'LexiconNamespace';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    schemaValidated: {
-      displayName: 'SchemaValidated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,13 @@ export namespace validateLexiconContract {
   };
 
   /**
-   * Runs schema validation against the canonical Datom schema and marks the contract as validated.
+   * Runs structural validation of the lexicon contract against schema.edn and kotoba/schema.edn, producing a validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractNamespace: ActionParam.PrimitiveType<'string'>;
+
     readonly contractVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,11 +111,11 @@ export namespace validateLexiconContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lexiconName: ActionParam.PrimitiveType<'string'>;
+    readonly lastValidated: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lexiconNamespace: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly schemaValidated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace validateLexiconContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs schema validation against the canonical Datom schema and marks the contract as validated.
+     * Runs structural validation of the lexicon contract against schema.edn and kotoba/schema.edn, producing a validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateLexiconContract.Params,
@@ -124,28 +140,30 @@ export namespace validateLexiconContract {
 }
 
 /**
- * Runs schema validation against the canonical Datom schema and marks the contract as validated.
+ * Runs structural validation of the lexicon contract against schema.edn and kotoba/schema.edn, producing a validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contractNamespace
  * @param {ActionParam.PrimitiveType<"string">} contractVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} lexiconName
- * @param {ActionParam.PrimitiveType<"string">} lexiconNamespace
- * @param {ActionParam.PrimitiveType<"boolean">} [schemaValidated]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastValidated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateLexiconContract extends ActionDefinition<validateLexiconContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateLexiconContract';
-    description: 'Runs schema validation against the canonical Datom schema and marks the contract as validated.';
+    description: 'Runs structural validation of the lexicon contract against schema.edn and kotoba/schema.edn, producing a validation digest.';
     displayName: 'Validate Lexicon Contract';
     modifiedEntities: {
       LexiconContract: {

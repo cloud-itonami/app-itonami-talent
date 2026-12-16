@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-talent under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objTalentProfile = defineObject({
   apiName: "TalentProfile",
   displayName: "Talent Profile",
   pluralDisplayName: "Talent Profiles",
-  description: "Self-sovereign ISCO-08 workforce classification record owned by the individual registrant.",
+  description: "Self-sovereign ISCO-08 workforce classification record owned by the registering individual; identifying fields remain Signal-E2E ciphertext.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,16 @@ export const objTalentProfile = defineObject({
     entityId: str(),
     iscoCode: str(),
     iscoTitle: str(),
-    encryptedIdentifyingFields: str(),
     registrationTimestamp: ts(),
     profileActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ciphertextDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +155,24 @@ export const objTalentCohort = defineObject({
   apiName: "TalentCohort",
   displayName: "Talent Cohort",
   pluralDisplayName: "Talent Cohorts",
-  description: "K-anonymous aggregate grouping of talent profiles sharing a common ISCO classification or demographic attribute.",
+  description: "K-anonymous aggregate grouping of TalentProfiles by ISCO code; public reads expose only aggregate counts and no individual records.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    cohortLabel: str(),
-    aggregateCount: int(),
-    iscoGroupCode: str(),
-    lastAggregationTimestamp: ts(),
-    publiclyReadable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    iscoCode: str(),
+    memberCount: int(),
+    aggregateScore: dbl(),
+    lastRecomputed: ts(),
+    cohortActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,42 +182,22 @@ export const objSocialPost = defineObject({
   apiName: "SocialPost",
   displayName: "Social Post",
   pluralDisplayName: "Social Posts",
-  description: "Dry-run social behavior artifact managed via a state machine for registry-adjacent communication.",
+  description: "Dry-run social behavior artifact governed by a state machine; supports AT Protocol compatibility identifiers.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    postContent: str(),
-    stateMachineState: str(),
-    dryRun: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objActorManifest = defineObject({
-  apiName: "ActorManifest",
-  displayName: "Actor Manifest",
-  pluralDisplayName: "Actor Manifests",
-  description: "Wire-format manifest defining the actor boundary, identity, and dependency contracts for the talent repository.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorDid: str(),
-    repositorySlug: str(),
-    manifestVersion: str(),
-    dependenciesHash: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    postState: str(),
+    contentDigest: str(),
+    atProtocolUri: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,20 +207,49 @@ export const objLexiconContract = defineObject({
   apiName: "LexiconContract",
   displayName: "Lexicon Contract",
   pluralDisplayName: "Lexicon Contracts",
-  description: "Canonical lexicon contract definition governing profile and cohort Datom schemas.",
+  description: "Canonical lexicon contract binding schema.edn and kotoba/schema.edn to the OSDK ontology; validates structural conformance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    lexiconNamespace: str(),
-    lexiconName: str(),
+    contractNamespace: str(),
     contractVersion: str(),
-    schemaValidated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastValidated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objActorManifest = defineObject({
+  apiName: "ActorManifest",
+  displayName: "Actor Manifest",
+  pluralDisplayName: "Actor Manifests",
+  description: "Self-sovereign actor boundary definition derived from manifest.edn, identity.edn, and dependencies.edn; owns the DID and Radicle identity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    didIdentifier: str(),
+    radicleNodeId: str(),
+    manifestActive: bool(),
+    registeredAt: ts(),
+    dependencyCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,127 +260,173 @@ export const linkProfileBelongsToCohort = defineLink({
   one: {
     object: objTalentProfile,
     metadata: {
+      apiName: "cohortMembership",
+      displayName: "cohortMembership",
+      pluralDisplayName: "cohortMembership",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTalentCohort,
+    metadata: {
       apiName: "cohortMembers",
       displayName: "cohortMembers",
       pluralDisplayName: "cohortMembers",
       visibility: "NORMAL",
     },
   },
-  toMany: {
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCohortGovernsSocialPost = defineLink({
+  apiName: "cohortGovernsSocialPost",
+  one: {
     object: objTalentCohort,
     metadata: {
-      apiName: "cohort",
-      displayName: "cohort",
-      pluralDisplayName: "cohort",
+      apiName: "governedPosts",
+      displayName: "governedPosts",
+      pluralDisplayName: "governedPosts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSocialPost,
+    metadata: {
+      apiName: "governingCohort",
+      displayName: "governingCohort",
+      pluralDisplayName: "governingCohort",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSocialPostAuthoredByProfile = defineLink({
-  apiName: "socialPostAuthoredByProfile",
+export const linkLexiconContractValidatesProfile = defineLink({
+  apiName: "lexiconContractValidatesProfile",
   one: {
-    object: objSocialPost,
+    object: objLexiconContract,
     metadata: {
-      apiName: "authoredPosts",
-      displayName: "authoredPosts",
-      pluralDisplayName: "authoredPosts",
+      apiName: "validatedProfiles",
+      displayName: "validatedProfiles",
+      pluralDisplayName: "validatedProfiles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTalentProfile,
     metadata: {
-      apiName: "authorProfile",
-      displayName: "authorProfile",
-      pluralDisplayName: "authorProfile",
+      apiName: "validatingContract",
+      displayName: "validatingContract",
+      pluralDisplayName: "validatingContract",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLexiconContractGovernsCohort = defineLink({
-  apiName: "lexiconContractGovernsCohort",
-  one: {
-    object: objLexiconContract,
-    metadata: {
-      apiName: "governedCohorts",
-      displayName: "governedCohorts",
-      pluralDisplayName: "governedCohorts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTalentCohort,
-    metadata: {
-      apiName: "governingContract",
-      displayName: "governingContract",
-      pluralDisplayName: "governingContract",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorManifestDeclaresLexicon = defineLink({
-  apiName: "actorManifestDeclaresLexicon",
+export const linkActorManifestOwnsCohort = defineLink({
+  apiName: "actorManifestOwnsCohort",
   one: {
     object: objActorManifest,
     metadata: {
-      apiName: "declaredLexicons",
-      displayName: "declaredLexicons",
-      pluralDisplayName: "declaredLexicons",
+      apiName: "ownedCohorts",
+      displayName: "ownedCohorts",
+      pluralDisplayName: "ownedCohorts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLexiconContract,
+    object: objTalentCohort,
     metadata: {
-      apiName: "declaringManifest",
-      displayName: "declaringManifest",
-      pluralDisplayName: "declaringManifest",
+      apiName: "owningManifest",
+      displayName: "owningManifest",
+      pluralDisplayName: "owningManifest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLexiconContractGovernsProfile = defineLink({
-  apiName: "lexiconContractGovernsProfile",
+export const linkActorManifestGovernsLexicon = defineLink({
+  apiName: "actorManifestGovernsLexicon",
   one: {
+    object: objActorManifest,
+    metadata: {
+      apiName: "governedLexicons",
+      displayName: "governedLexicons",
+      pluralDisplayName: "governedLexicons",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objLexiconContract,
     metadata: {
-      apiName: "governedProfiles",
-      displayName: "governedProfiles",
-      pluralDisplayName: "governedProfiles",
+      apiName: "governingManifest",
+      displayName: "governingManifest",
+      pluralDisplayName: "governingManifest",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "talentCohortRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "talentCohortRegistryGovernedRecords",
+      displayName: "talentCohortRegistryGovernedRecords",
+      pluralDisplayName: "talentCohortRegistryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTalentProfile,
     metadata: {
-      apiName: "governingContract",
-      displayName: "governingContract",
-      pluralDisplayName: "governingContract",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "talentCohortRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "talentCohortRegistryDomainItems",
+      displayName: "talentCohortRegistryDomainItems",
+      pluralDisplayName: "talentCohortRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTalentProfile,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterTalentProfile = defineCreateObjectAction({
   objectType: objTalentProfile,
   apiName: "register-talent-profile",
   displayName: "Register Talent Profile",
-  description: "Creates a new self-sovereign ISCO-08 profile record with identifying fields encrypted via Signal-E2E.",
+  description: "Registers a new self-sovereign ISCO-08 workforce profile; identifying fields are encrypted via Signal-E2E before persistence.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     iscoCode: reqStr(),
     iscoTitle: reqStr(),
-    encryptedIdentifyingFields: reqStr(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -334,13 +439,13 @@ export const actionForgetSelf = defineCreateObjectAction({
   objectType: objTalentProfile,
   apiName: "forget-self",
   displayName: "Forget Self",
-  description: "Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext.",
+  description: "Performs a hard GDPR Article 17 deletion of the profile owner's record, removing all identifying data and ciphertext digests.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     iscoCode: reqStr(),
     iscoTitle: reqStr(),
-    encryptedIdentifyingFields: reqStr(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -353,13 +458,13 @@ export const actionRecomputeCohortAggregate = defineCreateObjectAction({
   objectType: objTalentCohort,
   apiName: "recompute-cohort-aggregate",
   displayName: "Recompute Cohort Aggregate",
-  description: "Recalculates the k-anonymous aggregate count and updates the last aggregation timestamp for a cohort.",
+  description: "Recalculates k-anonymous aggregate metrics for a cohort, enforcing minimum member count thresholds before exposure.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    cohortLabel: reqStr(),
-    aggregateCount: reqInt(),
-    iscoGroupCode: reqStr(),
+    iscoCode: reqStr(),
+    memberCount: reqInt(),
+    aggregateScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -372,13 +477,13 @@ export const actionTransitionSocialPostState = defineCreateObjectAction({
   objectType: objSocialPost,
   apiName: "transition-social-post-state",
   displayName: "Transition Social Post State",
-  description: "Advances a social post through its state machine (e.g., from draft to dry-run-dispatched).",
+  description: "Advances a social post through its state machine (draft → published → archived) with egress posture validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    postContent: reqStr(),
-    stateMachineState: reqStr(),
-    dryRun: reqBool(),
+    postState: reqStr(),
+    contentDigest: reqStr(),
+    atProtocolUri: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -391,13 +496,13 @@ export const actionValidateLexiconContract = defineCreateObjectAction({
   objectType: objLexiconContract,
   apiName: "validate-lexicon-contract",
   displayName: "Validate Lexicon Contract",
-  description: "Runs schema validation against the canonical Datom schema and marks the contract as validated.",
+  description: "Runs structural validation of the lexicon contract against schema.edn and kotoba/schema.edn, producing a validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    lexiconNamespace: reqStr(),
-    lexiconName: reqStr(),
+    contractNamespace: reqStr(),
     contractVersion: reqStr(),
+    lastValidated: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

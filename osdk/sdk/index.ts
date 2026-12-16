@@ -10,7 +10,15 @@ export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { ActorManifest, LexiconContract, SocialPost, TalentCohort, TalentProfile } from './ontology/objects.js';
+export {
+  ActorManifest,
+  RepositoryAnchor,
+  LexiconContract,
+  SekaiShushuDomain,
+  SocialPost,
+  TalentCohort,
+  TalentProfile,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionSocialPostState {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    atProtocolUri: {
+      displayName: 'AtProtocolUri';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    dryRun: {
-      displayName: 'DryRun';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,16 +59,22 @@ export namespace transitionSocialPostState {
       nullable: false;
       type: 'string';
     };
-    postContent: {
-      displayName: 'PostContent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    postState: {
+      displayName: 'PostState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    stateMachineState: {
-      displayName: 'StateMachineState';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,12 +92,16 @@ export namespace transitionSocialPostState {
   };
 
   /**
-   * Advances a social post through its state machine (e.g., from draft to dry-run-dispatched).
+   * Advances a social post through its state machine (draft → published → archived) with egress posture validation.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly atProtocolUri: ActionParam.PrimitiveType<'string'>;
 
-    readonly dryRun: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -89,9 +111,11 @@ export namespace transitionSocialPostState {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly postContent: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stateMachineState: ActionParam.PrimitiveType<'string'>;
+    readonly postState: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace transitionSocialPostState {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advances a social post through its state machine (e.g., from draft to dry-run-dispatched).
+     * Advances a social post through its state machine (draft → published → archived) with egress posture validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionSocialPostState.Params,
@@ -116,27 +140,30 @@ export namespace transitionSocialPostState {
 }
 
 /**
- * Advances a social post through its state machine (e.g., from draft to dry-run-dispatched).
+ * Advances a social post through its state machine (draft → published → archived) with egress posture validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} atProtocolUri
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} dryRun
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} postContent
- * @param {ActionParam.PrimitiveType<"string">} stateMachineState
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} postState
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface transitionSocialPostState extends ActionDefinition<transitionSocialPostState.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionSocialPostState';
-    description: 'Advances a social post through its state machine (e.g., from draft to dry-run-dispatched).';
+    description: 'Advances a social post through its state machine (draft → published → archived) with egress posture validation.';
     displayName: 'Transition Social Post State';
     modifiedEntities: {
       SocialPost: {

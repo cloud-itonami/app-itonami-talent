@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TalentCohort } from './TalentCohort.js';
-import type { SocialPost } from './SocialPost.js';
 import type { LexiconContract } from './LexiconContract.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,42 @@ import type {
 
 export namespace TalentProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'ciphertextDigest'
     | 'createdAt'
     | 'egressPermitted'
-    | 'encryptedIdentifyingFields'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'iscoCode'
     | 'iscoTitle'
+    | 'ontologyVerificationState'
     | 'profileActive'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorProfile: $SingleLinkAccessor<SocialPost>;
-    readonly cohortMembers: TalentCohort.ObjectSet;
-    readonly governingContract: $SingleLinkAccessor<LexiconContract>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly cohortMembership: TalentCohort.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly validatingContract: $SingleLinkAccessor<LexiconContract>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CiphertextDigest'
+     */
+    readonly ciphertextDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +68,6 @@ export namespace TalentProfile {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EncryptedIdentifyingFields'
-     */
-    readonly encryptedIdentifyingFields: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,6 +101,12 @@ export namespace TalentProfile {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProfileActive'
      */
     readonly profileActive: $PropType['boolean'] | undefined;
@@ -99,6 +116,12 @@ export namespace TalentProfile {
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +164,7 @@ export interface TalentProfile extends $ObjectTypeDefinition {
     strictProps: TalentProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TalentProfile';
-    description: 'Self-sovereign ISCO-08 workforce classification record owned by the individual registrant.';
+    description: 'Self-sovereign ISCO-08 workforce classification record owned by the registering individual; identifying fields remain Signal-E2E ciphertext.';
     displayName: 'Talent Profile';
     icon: {
       type: 'blueprint';
@@ -150,20 +173,33 @@ export interface TalentProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorProfile: $ObjectMetadata.Link<SocialPost, false>;
-      cohortMembers: $ObjectMetadata.Link<TalentCohort, true>;
-      governingContract: $ObjectMetadata.Link<LexiconContract, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      cohortMembership: $ObjectMetadata.Link<TalentCohort, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      validatingContract: $ObjectMetadata.Link<LexiconContract, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CiphertextDigest'
+       */
+      ciphertextDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +212,6 @@ export interface TalentProfile extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EncryptedIdentifyingFields'
-       */
-      encryptedIdentifyingFields: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +245,12 @@ export interface TalentProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProfileActive'
        */
       profileActive: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -224,6 +260,12 @@ export interface TalentProfile extends $ObjectTypeDefinition {
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

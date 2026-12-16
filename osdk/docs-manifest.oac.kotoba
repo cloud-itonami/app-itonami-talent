@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-talent
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.talentcohortregistry.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-talent")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2819)
+    (:md/sha256 "90292a7722a8d067afcde4d854f9496f9d04ccb45b9bffe976591d746db5d37e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "DEPRECATED-jsonld.md")
+    (:md/role :doc)
+    (:md/bytes 786)
+    (:md/sha256 "8c0d451ea4dd633ebbcdebb9c1acd9464b3c9408ff26d35f834e22dcbbfa856e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1313)
+    (:md/sha256 "de3d02bdfe3597b520c031041231f98418474d36a0ad92ce088e73739de68c94"))
+
+)

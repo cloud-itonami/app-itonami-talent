@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace forgetSelf {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ciphertextDigest: {
+      displayName: 'CiphertextDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace forgetSelf {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    encryptedIdentifyingFields: {
-      displayName: 'EncryptedIdentifyingFields';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,6 +65,12 @@ export namespace forgetSelf {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     profileActive: {
       displayName: 'ProfileActive';
       multiplicity: false;
@@ -68,8 +80,14 @@ export namespace forgetSelf {
     registrationTimestamp: {
       displayName: 'RegistrationTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace forgetSelf {
   };
 
   /**
-   * Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext.
+   * Performs a hard GDPR Article 17 deletion of the profile owner's record, removing all identifying data and ciphertext digests.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ciphertextDigest?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly encryptedIdentifyingFields: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +125,13 @@ export namespace forgetSelf {
 
     readonly iscoTitle: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly profileActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace forgetSelf {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext.
+     * Performs a hard GDPR Article 17 deletion of the profile owner's record, removing all identifying data and ciphertext digests.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: forgetSelf.Params,
@@ -132,29 +156,32 @@ export namespace forgetSelf {
 }
 
 /**
- * Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext.
+ * Performs a hard GDPR Article 17 deletion of the profile owner's record, removing all identifying data and ciphertext digests.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [ciphertextDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} encryptedIdentifyingFields
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} iscoCode
  * @param {ActionParam.PrimitiveType<"string">} iscoTitle
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"boolean">} [profileActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface forgetSelf extends ActionDefinition<forgetSelf.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'forgetSelf';
-    description: "Performs a hard GDPR Article 17 deletion of the registrant's profile, removing all identifying data and ciphertext.";
+    description: "Performs a hard GDPR Article 17 deletion of the profile owner's record, removing all identifying data and ciphertext digests.";
     displayName: 'Forget Self';
     modifiedEntities: {
       TalentProfile: {
